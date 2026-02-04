@@ -3,12 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { apiUser } from "@/lib/api";
-
-type AdminLoginPayload = {
-  username: string;
-  password: string;
-};
+import { postAdminLogin, type AdminLoginPayload } from "@/api/authentikasi/admin-login/post";
+import { setAuth } from "@/lib/auth";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -28,14 +24,11 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      const res = await apiUser<{ message: string; token: string }>(
-        "/api/v1/admin-login",
-        { method: "POST", body: JSON.stringify(form) }
-      );
+      const res = await postAdminLogin(form);
       if (typeof window !== "undefined" && res.token) {
-        localStorage.setItem("token", res.token);
+        setAuth(res.token, "admin");
       }
-      router.push("/");
+      router.push("/admin/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal masuk.");
     } finally {
@@ -66,7 +59,7 @@ export default function AdminLoginPage() {
           <div className="mt-4 mx-4 rounded-2xl overflow-hidden bg-stone-200">
             <div className="relative h-32 w-full">
               <img
-                src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?w=860&q=90"
+                src="/photo/printing2.webp"
                 alt=""
                 className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-[1.08] brightness-[0.97]"
               />
@@ -154,7 +147,7 @@ export default function AdminLoginPage() {
 
           <div className="px-5 pb-6 text-center">
             <Link
-              href="/login"
+              href="/auth/login"
               className="font-monterat-tipis inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-5 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200 hover:text-stone-800 active:bg-stone-300 transition-colors duration-200"
             >
               Login sebagai

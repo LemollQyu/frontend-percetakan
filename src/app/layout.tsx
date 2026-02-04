@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Percetakan",
-  description: "Frontend percetakan",
+  title: "Nabila Fotocopy",
+  description: "Nabila Fotocopy - layanan fotocopy dan percetakan",
 };
 
 export default function RootLayout({
